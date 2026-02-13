@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Add Question</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>Admin Panel – Add New Question</h2>
+
+<form action="addQuestion" method="post">
+
+    <label>Question:</label><br>
+    <textarea name="question" rows="4" cols="60" required></textarea>
+    <br><br>
+
+    <label>Option A:</label><br>
+    <input type="text" name="a" required>
+    <br><br>
+
+    <label>Option B:</label><br>
+    <input type="text" name="b" required>
+    <br><br>
+
+    <label>Option C:</label><br>
+    <input type="text" name="c" required>
+    <br><br>
+
+    <label>Option D:</label><br>
+    <input type="text" name="d" required>
+    <br><br>
+
+    <label>Correct Option:</label><br>
+    <select name="correct" required>
+        <option value="">-- Select --</option>
+        <option value="A">Option A</option>
+        <option value="B">Option B</option>
+        <option value="C">Option C</option>
+        <option value="D">Option D</option>
+    </select>
+    <br><br>
+
+    <input type="submit" value="Add Question">
+
+</form>
+
+<br>
+<hr>
+<br>
+
+<a href="admin/questions">View / Edit / Delete Questions</a>
+
+</body>
+</html>
