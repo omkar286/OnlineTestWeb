@@ -8,6 +8,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import utility.DBUtility;
 
@@ -16,6 +17,12 @@ public class AdminUpdateQuestion extends HttpServlet {
 
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws IOException {
+    	
+    	HttpSession session = req.getSession(false);
+        if (session == null || !"admin".equals(session.getAttribute("role"))) {
+            resp.sendRedirect("login.html");
+            return;
+        }
 
 
         try (Connection con = DBUtility.getConnection()) {

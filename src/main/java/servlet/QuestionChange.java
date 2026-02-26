@@ -31,7 +31,7 @@ public class QuestionChange extends HttpServlet {
 
         s.setAttribute("index", index);
 
-        resp.sendRedirect("test");
+        resp.sendRedirect("test.jsp");
     }
 }
 

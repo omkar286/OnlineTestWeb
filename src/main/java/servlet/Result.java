@@ -17,8 +17,10 @@ public class Result extends HttpServlet{
 		HttpSession s= req.getSession(false);
 		PrintWriter out = resp.getWriter();
 		out.println("<h2>Test Finished</h2>"
-				+ "<p>Your result has been saved.</p>");
-		s.invalidate();
+				+ "<p>Your result has been saved.</p>"
+				+ "<br>"
+				+ "<a href=\"profile\">Profile</a>");
+		
 
 	}
 }

@@ -17,6 +17,6 @@ public class StartTest extends HttpServlet {
         s.setAttribute("index", 0);
         s.setAttribute("answers", new HashMap<Integer,String>());
         s.setAttribute("startTime", System.currentTimeMillis());
-        resp.sendRedirect("test");
+        resp.sendRedirect("test.jsp");
     }
 }

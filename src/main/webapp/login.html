@@ -1,15 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+<title>Login</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<form action="login" method="post">
-<h2>Login</h2>
-Username:<input name="username"><br>
-Password:<input type="password" name="password"><br>
-<input type="submit" value="Login">
-</form>
+<div class="container">
+<h1 style="text-align: center;">Online Test Web App</h1>
+
+	<h2>Login</h2>
+
+	<form action="login" method="post">
+
+		Username: <input type="text" name="username" required><br>
+		<br> Password: <input type="password" name="password" required><br>
+		<br> Login As: <select name="role" required>
+			<option value="">-- Select Role --</option>
+			<option value="admin">Admin</option>
+			<option value="student">Student</option>
+		</select> <br> <br>
+
+		<button type="submit">Login</button>
+	</form>
+</div>
 </body>
 </html>

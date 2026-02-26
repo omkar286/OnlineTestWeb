@@ -8,6 +8,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import utility.DBUtility;
 
@@ -16,12 +17,22 @@ public class AdminListQuestions extends HttpServlet {
 
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws IOException {
+    	
+    	HttpSession session = req.getSession(false);
+        if (session == null || !"admin".equals(session.getAttribute("role"))) {
+            resp.sendRedirect("login.html");
+            return;
+        }
 
-        resp.setContentType("text/html");
+//        resp.setContentType("text/html");
         PrintWriter out = resp.getWriter();
-
-        out.println("<h2>Admin – Manage Questions</h2>");
-        out.println("<a href='../admin.html'>Add New Question</a><br><br>");
+        
+        out.println("<html><head><link rel=\"stylesheet\" href=\"../css/style.css\"></head><body><div class='container'>");
+        out.println("<h2>Admin Manage Questions</h2>"
+        		+ "<br>"
+        		+ "<a href=\"../profile\">Profile</a>");
+        
+        out.println("<br><a href='../admin.html'>Add New Question</a><br><br>");
         out.println("<table border='1' cellpadding='5'>");
         out.println("<tr><th>ID</th><th>Question</th><th>Actions</th></tr>");
 
@@ -41,13 +52,14 @@ public class AdminListQuestions extends HttpServlet {
                 out.println("<a href='delete?id=" + id + "'>Delete</a>");
                 out.println("</td>");
                 out.println("</tr>");
+                
             }
 
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-        out.println("</table>");
+        out.println("</table></div>");
     }
 }
 
